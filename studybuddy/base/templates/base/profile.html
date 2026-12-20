@@ -1,6 +1,6 @@
 {% extends 'main.html' %}
 
-{% block content%}
+{% block content %}
   <main class="profile-page layout layout--3">
     <div class="container">
       <!-- Topics Start -->
@@ -9,33 +9,34 @@
 
       <!-- Room List Start -->
       <div class="roomList">
-        <div class="profile">
+        <section class="profile profile--card">
           <div class="profile__avatar">
             <div class="avatar avatar--large active">
-              <img src="https://randomuser.me/api/portraits/men/11.jpg" />
+              <img src="{{ user.avatar.url }}" alt="{{ user.username }}'s profile picture" />
             </div>
           </div>
           <div class="profile__info">
-            <h3>{{user.username}}</h3>
-            <p>@{{user.username}}</p>
+            <p class="profile__eyebrow">StudyBuddy member</p>
+            <h1>{% firstof user.name user.username %}</h1>
+            <p class="profile__handle">@{{ user.username }}</p>
             {% if request.user == user %}
-            <a href="{% url 'update-user' %}" class="btn btn--main btn--pill">Edit Profile</a>
-          </div>
+              <a href="{% url 'update-user' %}" class="btn btn--main btn--pill">Edit Profile</a>
             {% endif %}
+          </div>
           <div class="profile__about">
             <h3>About</h3>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur illo tenetur
-              facilis sunt nemo debitis quisquam hic atque aut? Ducimus alias placeat optio
-              accusamus repudiandae quis ab ex exercitationem rem?
-            </p>
+            {% if user.bio %}
+              <p>{{ user.bio|linebreaksbr }}</p>
+            {% else %}
+              <p class="profile__empty">No bio added yet.</p>
+            {% endif %}
           </div>
-        </div>
+        </section>
 
         <div class="roomList__header">
           <div>
-            <h2>Study Rooms Hosted by dennis_ivy</a>
-            </h2>
+            <h2>Study Rooms Hosted by {% firstof user.name user.username %}</h2>
+            <p>{{ rooms.count }} room{{ rooms.count|pluralize }}</p>
           </div>
         </div>
         {% include 'base/feed_component.html' %}

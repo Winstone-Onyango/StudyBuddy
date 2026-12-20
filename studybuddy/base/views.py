@@ -2,12 +2,14 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.db.models import Q
-from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.forms import UserCreationForm
-from .models import Room, Topic, Message
-from .forms import RoomForm, UserForm
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.shortcuts import get_object_or_404
+from .models import Room, Topic, Message, User
+from .forms import RoomForm, UserForm, MyUserCreationForm
 # Create your views here.
 
 # rooms = [
@@ -22,15 +24,15 @@ def loginPage(request):
         return redirect('home')
 
     if request.method == "POST":
-        username = request.POST.get('username').lower()
+        email = request.POST.get('email').lower()
         password = request.POST.get('password')
 
         try:
-            user = User.objects.get(username=username)
+            user = User.objects.get(email=email)
         except:
             messages.error(request, 'User does not exist')
 
-        user = authenticate(request, username=username, password=password)
+        user = authenticate(request, email=email, password=password)
 
         if user is not None:
             login(request, user)
@@ -48,10 +50,10 @@ def logoutUser(request):
    return redirect('home') 
 
 def registerPage(request):
-    form = UserCreationForm()
+    form = MyUserCreationForm()
 
     if request.method == "POST":
-        form = UserCreationForm(request.POST)
+        form = MyUserCreationForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
             user.username = user.username.lower()
@@ -66,6 +68,9 @@ def registerPage(request):
     return render(request, 'base/login_register.html', {'form': form})
 
 def home(request):
+    if not request.user.is_authenticated:
+        return render(request, 'base/landing.html')
+
     q = request.GET.get('q') if request.GET.get('q') != None else ''
 
     rooms = Room.objects.filter(
@@ -83,20 +88,51 @@ def home(request):
 
 def room(request, pk):
     room = Room.objects.get(id=pk)
-    room_messages = room.message_set.all().order_by('-created')
+    room_messages = room.message_set.select_related('user').exclude(
+        id=room.pinned_message_id
+    ).order_by('created', 'id')
     participants = room.participants.all()
     
     if request.method == "POST":
+        body = (request.POST.get('body') or '').strip()
+        if not request.user.is_authenticated:
+            return redirect('login')
+        if not body:
+            messages.error(request, 'Write a message before sending it.')
+            return redirect('room', pk=room.id)
+        if len(body) > 3000:
+            messages.error(request, 'Messages must be 3,000 characters or fewer.')
+            return redirect('room', pk=room.id)
         message = Message.objects.create(
             user = request.user,
             room = room,
-            body = request.POST.get('body')
+            body = body
         )
         room.participants.add(request.user)
         return redirect('room', pk=room.id)
         
     context = {'room': room, 'room_messages': room_messages, 'participants': participants} 
     return render(request,'base/room.html', context)
+
+@login_required(login_url='login')
+@require_POST
+def pinMessage(request, room_pk, message_pk):
+    room = get_object_or_404(Room, id=room_pk)
+    if room.host != request.user:
+        return HttpResponse('Only the room creator can pin messages.', status=403)
+
+    message = Message.objects.filter(id=message_pk, room=room).first()
+    if message is None:
+        return HttpResponse('Message not found in this room.', status=404)
+
+    if room.pinned_message_id == message.id:
+        room.pinned_message = None
+        messages.success(request, 'Pinned message removed.')
+    else:
+        room.pinned_message = message
+        messages.success(request, 'Message pinned to the top of the room.')
+    room.save(update_fields=['pinned_message', 'updated'])
+    return redirect('room', pk=room.id)
 
 def userProfile(request, pk):
     user = User.objects.get(id=pk)
@@ -163,14 +199,17 @@ def deleteRoom(request, pk):
 @login_required(login_url= 'login')
 def deleteMessage(request, pk):
     message = Message.objects.get(id=pk)
+    next_url = request.POST.get('next') or request.GET.get('next') or reverse('home')
+    if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+        next_url = reverse('home')
 
     if request.user != message.user:
             return HttpResponse("You are not allowed here!!")
     
     if request.method == 'POST':
         message.delete()
-        return redirect('home') 
-    return render(request, 'base/delete.html', {'obj': message}) 
+        return redirect(next_url)
+    return render(request, 'base/delete.html', {'obj': message, 'next_url': next_url, 'is_message': True})
 
 @login_required(login_url= 'login')
 def updateUser(request):
@@ -178,7 +217,7 @@ def updateUser(request):
     form = UserForm(instance=user)
 
     if request.method == "POST":
-        form = UserForm(request.POST, instance=user)
+        form = UserForm(request.POST, request.FILES, instance=user)
         if form.is_valid():
             form.save()
             return redirect('user-profile', pk=user.id)
