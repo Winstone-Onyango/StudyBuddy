@@ -2807,6 +2807,60 @@ body {
   box-shadow: 0 0 0 3px rgba(169, 196, 155, .12);
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field > input {
+  padding-right: 8.5rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: .8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-width: 6.4rem;
+  min-height: 3.4rem;
+  padding: .5rem .8rem;
+  transform: translateY(-50%);
+  color: #b6c8ad;
+  background: #1d3024;
+  border: 1px solid #354b39;
+  border-radius: .7rem;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: #e4efdc;
+  background: #314a34;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #a9c49b;
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.password-toggle__hide,
+.password-toggle[aria-pressed="true"] .password-toggle__show {
+  display: none;
+}
+
+.password-toggle[aria-pressed="true"] .password-toggle__hide {
+  display: block;
+}
+
 .form__group textarea {
   min-height: 13rem;
 }
@@ -2928,12 +2982,42 @@ body {
 }
 
 .thread {
+  position: relative;
   margin: 1rem 0;
   padding: 1.4rem 1.5rem;
   background: #17251d;
   border: 1px solid #2b3d30;
   border-left: 3px solid #78936d;
   border-radius: 0 1rem 1rem 0;
+}
+
+.thread__actions {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .16s ease, visibility .16s ease;
+}
+
+.thread:hover .thread__actions,
+.thread:focus-within .thread__actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+.thread__delete-action {
+  width: 3.2rem;
+  min-width: 3.2rem;
+  padding: .5rem;
+}
+
+.thread__delete-action svg {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.thread__pin:focus-visible,
+.thread__delete-action:focus-visible {
+  outline: 2px solid #a9c49b;
+  outline-offset: 2px;
 }
 
 .thread__author,
@@ -3004,6 +3088,22 @@ body {
 .activities__box .activity-delete {
   min-height: 3rem;
   padding: .45rem .7rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .16s ease, visibility .16s ease, color .18s ease, background .18s ease;
+}
+
+.activities__box:hover .activity-delete,
+.activities__box:focus-within .activity-delete {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: none) {
+  .activities__box .activity-delete {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 .pinned-message {
@@ -3484,6 +3584,11 @@ body {
 
   .thread__actions {
     gap: .4rem;
+  }
+
+  .thread__actions {
+    opacity: 1;
+    visibility: visible;
   }
 
   .thread__pin,

@@ -5,6 +5,21 @@ from .models import Room, User
 
 
 class MyUserCreationForm(UserCreationForm):
+    password1 = forms.CharField(
+        label='Password',
+        widget=forms.PasswordInput(attrs={
+            'id': 'register-password',
+            'autocomplete': 'new-password',
+        }),
+    )
+    password2 = forms.CharField(
+        label='Confirm password',
+        widget=forms.PasswordInput(attrs={
+            'id': 'register-password-confirm',
+            'autocomplete': 'new-password',
+        }),
+    )
+
     class Meta:
         model = User
         fields = ['name', 'username', 'email', 'password1', 'password2']
