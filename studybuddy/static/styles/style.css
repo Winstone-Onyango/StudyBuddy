@@ -1433,6 +1433,14 @@ body {
 ========================================== */
 
 .sb-landing {
+  --sb-text-xs: 12px;
+  --sb-text-sm: 14px;
+  --sb-text-body: 16px;
+  --sb-text-lead: 18px;
+  --sb-text-title: 20px;
+  --sb-text-section: clamp(36px, 4vw, 50px);
+  --sb-text-display: clamp(54px, 6.4vw, 82px);
+
   --sage: #9eb58f;
   --sage-light: #263a2d;
   --sage-pale: #1b2b21;
@@ -1514,7 +1522,7 @@ body {
 
 .sb-nav-links a,
 .sb-login {
-  font-size: 13px;
+  font-size: var(--sb-text-sm);
   font-weight: 600;
   color: #b1bcae;
   transition: color .2s ease;
@@ -1541,7 +1549,7 @@ body {
   gap: 24px;
   padding: 15px 21px;
   border-radius: 7px;
-  font-size: 13px;
+  font-size: var(--sb-text-sm);
   font-weight: 650;
   transition: all .25s ease;
 }
@@ -1569,7 +1577,7 @@ body {
 
 .sb-nav-btn {
   padding: 12px 17px;
-  font-size: 12px;
+  font-size: var(--sb-text-xs);
   gap: 17px;
 }
 
@@ -1598,7 +1606,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 10px;
+  font-size: var(--sb-text-xs);
   font-weight: 750;
   letter-spacing: 2px;
   color: #b4c7a8;
@@ -1616,9 +1624,9 @@ body {
 }
 
 .sb-hero h1 {
-  font-size: clamp(60px, 7vw, 91px);
+  font-size: var(--sb-text-display);
   line-height: 1.02;
-  letter-spacing: -6px;
+  letter-spacing: -.07em;
   font-weight: 780;
   color: var(--forest);
   margin: 30px 0 24px;
@@ -1629,14 +1637,14 @@ body {
   font-weight: 400;
   font-style: italic;
   color: #afc49f;
-  letter-spacing: -5px;
+  letter-spacing: -.06em;
 }
 
 .sb-hero-description {
   max-width: 440px;
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.95;
+  font-size: var(--sb-text-lead);
+  line-height: 1.75;
   margin-bottom: 32px;
 }
 
@@ -1652,7 +1660,7 @@ body {
 }
 
 .sb-text-link {
-  font-size: 12px;
+  font-size: var(--sb-text-sm);
   font-weight: 650;
   color: var(--forest);
   transition: opacity .2s;
@@ -1672,7 +1680,7 @@ body {
   gap: 12px;
   margin-top: 56px;
   color: #a0ad9d;
-  font-size: 11px;
+  font-size: var(--sb-text-xs);
 }
 
 .caption-line {
@@ -1748,19 +1756,19 @@ body {
 }
 
 .sb-image-label strong {
-  font-size: 11px;
+  font-size: var(--sb-text-sm);
   color: var(--forest);
 }
 
 .sb-image-label span {
-  font-size: 10px;
+  font-size: var(--sb-text-xs);
   color: #a8b5a5;
 }
 
 .sb-image-label .sb-photo-credit {
   width: fit-content;
   color: #b6cba9;
-  font-size: 9px;
+  font-size: var(--sb-text-xs);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -1776,7 +1784,7 @@ body {
   align-items: center;
   gap: 10px;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: var(--sb-text-xs);
   font-weight: 600;
   box-shadow: 0 10px 25px rgba(16, 43, 34, .16);
 }
@@ -1817,7 +1825,7 @@ body {
   align-items: center;
   gap: 15px;
   color: #a1af9e;
-  font-size: 10px;
+  font-size: var(--sb-text-xs);
   font-weight: 700;
   letter-spacing: 1.8px;
 }
@@ -1828,9 +1836,9 @@ body {
 
 .sb-intro-content h2 {
   margin: 0;
-  font-size: clamp(37px, 4vw, 54px);
+  font-size: var(--sb-text-section);
   line-height: 1.2;
-  letter-spacing: -2.5px;
+  letter-spacing: -.045em;
   color: var(--forest);
 }
 
@@ -1844,8 +1852,8 @@ body {
   max-width: 580px;
   margin-top: 24px;
   color: #b0bbae;
-  font-size: 14px;
-  line-height: 2;
+  font-size: var(--sb-text-body);
+  line-height: 1.8;
 }
 
 
@@ -1868,8 +1876,8 @@ body {
 
 .sb-section-heading h2 {
   color: var(--forest);
-  font-size: clamp(35px, 4vw, 49px);
-  letter-spacing: -2px;
+  font-size: var(--sb-text-section);
+  letter-spacing: -.04em;
   margin: 15px 0 10px;
 }
 
@@ -1879,7 +1887,7 @@ body {
 
 .sb-section-heading p {
   color: #aab7a8;
-  font-size: 13px;
+  font-size: var(--sb-text-body);
   line-height: 1.8;
   margin: 0;
 }
@@ -1887,7 +1895,7 @@ body {
 .sb-view-all {
   white-space: nowrap;
   color: var(--forest);
-  font-size: 12px;
+  font-size: var(--sb-text-sm);
   font-weight: 700;
   padding-bottom: 8px;
   border-bottom: 1px solid #758c6c;
@@ -1931,7 +1939,7 @@ body {
 }
 
 .sb-card-number {
-  font-size: 9px;
+  font-size: var(--sb-text-xs);
   font-weight: 700;
   letter-spacing: 1px;
   color: #aab8a5;
@@ -1958,7 +1966,7 @@ body {
 }
 
 .sb-community-card h3 {
-  font-size: 19px;
+  font-size: var(--sb-text-title);
   letter-spacing: -.5px;
   color: #e2ebdc;
   margin: 0 0 12px;
@@ -1969,8 +1977,8 @@ body {
 }
 
 .sb-community-card p {
-  font-size: 11px;
-  line-height: 1.9;
+  font-size: var(--sb-text-sm);
+  line-height: 1.75;
   color: #b3beb0;
   margin: 0 0 25px;
 }
@@ -1983,7 +1991,7 @@ body {
   margin-top: auto;
   padding-top: 15px;
   border-top: 1px solid #35443a;
-  font-size: 10px;
+  font-size: var(--sb-text-xs);
   font-weight: 700;
   color: #dbe8d5;
   display: flex;
@@ -2012,7 +2020,7 @@ body {
   align-items: center;
   justify-content: space-between;
   color: #a8b5a5;
-  font-size: 11px;
+  font-size: var(--sb-text-sm);
 }
 
 .sb-community-bottom a {
@@ -2035,9 +2043,9 @@ body {
 }
 
 .sb-how-heading h2 {
-  font-size: clamp(42px, 5vw, 62px);
+  font-size: var(--sb-text-section);
   line-height: 1.15;
-  letter-spacing: -3px;
+  letter-spacing: -.045em;
   color: var(--forest);
   margin: 20px 0;
 }
@@ -2051,8 +2059,8 @@ body {
 .sb-how-heading p {
   max-width: 440px;
   color: #b0bbae;
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: var(--sb-text-body);
+  line-height: 1.8;
 }
 
 .sb-steps {
@@ -2069,7 +2077,7 @@ body {
 }
 
 .sb-step-number {
-  font-size: 10px;
+  font-size: var(--sb-text-xs);
   font-weight: 750;
   color: #a8bd9b;
   letter-spacing: 1px;
@@ -2088,7 +2096,7 @@ body {
 }
 
 .sb-step h3 {
-  font-size: 19px;
+  font-size: var(--sb-text-title);
   color: var(--forest);
   margin: 0 0 10px;
 }
@@ -2096,8 +2104,8 @@ body {
 .sb-step p {
   max-width: 270px;
   color: #b0bbae;
-  font-size: 12px;
-  line-height: 1.9;
+  font-size: var(--sb-text-sm);
+  line-height: 1.75;
 }
 
 
@@ -2146,9 +2154,9 @@ body {
 }
 
 .sb-cta-inner h2 {
-  font-size: clamp(43px, 5vw, 65px);
+  font-size: clamp(36px, 4.2vw, 52px);
   line-height: 1.13;
-  letter-spacing: -3px;
+  letter-spacing: -.045em;
   margin: 24px 0 17px;
   position: relative;
   z-index: 1;
@@ -2161,7 +2169,7 @@ body {
 }
 
 .sb-cta-inner p {
-  font-size: 12px;
+  font-size: var(--sb-text-body);
   color: #cbd7c6;
   line-height: 1.9;
   margin-bottom: 27px;
@@ -2210,7 +2218,7 @@ body {
 .sb-footer-brand p {
   max-width: 260px;
   color: #a6b7a5;
-  font-size: 12px;
+  font-size: var(--sb-text-sm);
   line-height: 2;
   margin-top: 20px;
 }
@@ -2222,14 +2230,14 @@ body {
 }
 
 .sb-footer-links h4 {
-  font-size: 11px;
+  font-size: var(--sb-text-sm);
   color: #dce8d6;
   margin: 4px 0 7px;
   letter-spacing: .5px;
 }
 
 .sb-footer-links a {
-  font-size: 11px;
+  font-size: var(--sb-text-sm);
   color: #b4c0b0;
   transition: color .2s;
 }
@@ -2252,7 +2260,7 @@ body {
   color: #c4d2bf;
   font-family: inherit;
   font-style: italic;
-  font-size: 15px;
+  font-size: var(--sb-text-body);
   line-height: 1.7;
 }
 
@@ -2263,7 +2271,7 @@ body {
   justify-content: space-between;
   align-items: center;
   color: #a3b09f;
-  font-size: 10px;
+  font-size: var(--sb-text-xs);
 }
 
 
@@ -3665,7 +3673,7 @@ body {
   }
 
   .sb-hero h1 {
-    font-size: 70px;
+    font-size: clamp(52px, 7.5vw, 70px);
   }
 
   .sb-community-grid {
@@ -3710,13 +3718,13 @@ body {
   }
 
   .sb-login {
-    font-size: 12px;
+    font-size: var(--sb-text-xs);
   }
 
   .sb-nav-btn {
     padding: 10px 12px;
     gap: 8px;
-    font-size: 11px;
+    font-size: var(--sb-text-xs);
   }
 
   .sb-hero {
@@ -3727,16 +3735,16 @@ body {
   }
 
   .sb-hero h1 {
-    font-size: clamp(55px, 12vw, 76px);
-    letter-spacing: -4px;
+    font-size: clamp(42px, 11vw, 64px);
+    letter-spacing: -.055em;
   }
 
   .sb-hero h1 span {
-    letter-spacing: -3px;
+    letter-spacing: -.045em;
   }
 
   .sb-hero-description {
-    font-size: 13px;
+    font-size: var(--sb-text-body);
   }
 
   .sb-hero-caption {
@@ -3779,7 +3787,7 @@ body {
   }
 
   .sb-section-heading h2 {
-    font-size: 37px;
+    font-size: clamp(34px, 8vw, 42px);
   }
 
   .sb-community-grid {
@@ -3792,7 +3800,7 @@ body {
   }
 
   .sb-community-card h3 {
-    font-size: 16px;
+    font-size: var(--sb-text-title);
   }
 
   .sb-community-bottom {
@@ -3881,7 +3889,7 @@ body {
   }
 
   .sb-hero h1 {
-    font-size: 53px;
+    font-size: clamp(40px, 10.5vw, 46px);
   }
 
   .sb-hero-actions {
@@ -3900,7 +3908,7 @@ body {
 
   .sb-floating-note {
     top: 70px;
-    font-size: 9px;
+    font-size: var(--sb-text-xs);
   }
 
   .sb-footer-main {
