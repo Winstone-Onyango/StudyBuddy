@@ -1163,3 +1163,242 @@ a {
   color: var(--color-main);
   font-weight: 1.4rem;
 }
+
+/*========== Responsive polish ==========*/
+body {
+  overflow-x: hidden;
+}
+
+.layout > .container {
+  gap: 2.4rem;
+}
+
+.layout--3 > .container > div {
+  min-width: 0;
+}
+
+.roomList,
+.roomListRoom,
+.activities__boxContent {
+  overflow-wrap: anywhere;
+}
+
+.profile--card {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, rgba(113, 198, 221, 0.13), var(--color-dark) 58%);
+  border: 1px solid rgba(113, 198, 221, 0.2);
+  border-radius: 1.4rem;
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.14);
+}
+
+.profile--card .profile__avatar {
+  text-align: left;
+}
+
+.profile--card .avatar.avatar--large img {
+  width: 9.6rem;
+  height: 9.6rem;
+}
+
+.profile--card .profile__info {
+  text-align: left;
+  min-width: 0;
+}
+
+.profile__eyebrow {
+  color: var(--color-main) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 1.15rem;
+  font-weight: 700 !important;
+  margin-bottom: 0.4rem;
+}
+
+.profile--card .profile__info h1 {
+  color: var(--color-light);
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.profile--card .profile__info .profile__handle {
+  color: var(--color-light-gray);
+  margin: 0.5rem 0 1.5rem;
+}
+
+.profile--card .profile__about {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--color-dark-medium);
+}
+
+.profile--card .profile__about h3 {
+  color: var(--color-light);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+}
+
+.profile--card .profile__about p {
+  line-height: 1.8;
+}
+
+.profile--card .profile__empty {
+  color: var(--color-gray);
+  font-style: italic;
+}
+
+.profile-page .roomList__header {
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.profile-page .roomList__header h2 {
+  color: var(--color-light);
+  overflow-wrap: anywhere;
+}
+
+.profile-page .roomList__header p {
+  margin-top: 0.4rem;
+}
+
+.form__error {
+  color: var(--color-error);
+  margin-top: 0.5rem;
+}
+
+.form__group textarea {
+  resize: vertical;
+  min-height: 10rem;
+}
+
+@media screen and (max-width: 1024px) {
+  .layout--3 > .container > div:first-child,
+  .layout--3 > .container > div:last-child {
+    display: none;
+  }
+
+  .layout--3 > .container > div:nth-child(2) {
+    flex-basis: 100%;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .container {
+    width: min(94%, 56rem);
+  }
+
+  .header {
+    padding: 1.2rem 0;
+  }
+
+  .header > .container {
+    gap: 1rem;
+  }
+
+  .header__logo,
+  .header__user {
+    gap: 1rem;
+  }
+
+  .header__menu a {
+    gap: 0.8rem;
+  }
+
+  .header__menu p {
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header__menu span {
+    font-size: 1.2rem;
+  }
+
+  .layout {
+    margin-top: 1.6rem;
+  }
+
+  .layout > .container {
+    gap: 1.6rem;
+  }
+
+  .profile--card {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.4rem;
+    padding: 1.8rem;
+  }
+
+  .profile--card .avatar.avatar--large img {
+    width: 6.8rem;
+    height: 6.8rem;
+  }
+
+  .profile--card .profile__about {
+    padding-top: 1.4rem;
+  }
+
+  .roomList__header {
+    align-items: flex-start;
+  }
+
+  .roomList__header h2 {
+    font-size: 1.7rem;
+  }
+
+  .mobile-menuItems {
+    flex-wrap: wrap;
+  }
+
+  .roomListRoom {
+    padding: 1.5rem;
+  }
+
+  .roomListRoom__meta {
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .form__split {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form__action {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .header__user .avatar {
+    display: none;
+  }
+
+  .header__menu p {
+    max-width: 11rem;
+  }
+
+  .profile--card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .profile--card .profile__avatar,
+  .profile--card .profile__info {
+    grid-row: auto;
+    text-align: center;
+  }
+
+  .profile--card .profile__about {
+    text-align: left;
+  }
+}

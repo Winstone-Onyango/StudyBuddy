@@ -39,8 +39,11 @@
                         {% endfor %}
 
                         <div class="form__group">
-                            <label for="user_bio">Bio</label>
-                            <textarea name="user_bio" id="user_bio" placeholder="Write about yourself...">{{user.bio}}</textarea>
+                            <label for="{{ form.bio.id_for_label }}">Bio</label>
+                            {{ form.bio }}
+                            {% for error in form.bio.errors %}
+                                <p class="form__error">{{ error }}</p>
+                            {% endfor %}
                         </div>
                         <div class="form__action">
                             <a class="btn btn--dark" href="{% url 'home' %}">Cancel</a>
