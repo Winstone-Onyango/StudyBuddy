@@ -12,7 +12,9 @@
 
   <body>
     
-    {% include 'navbar.html' %}
+    {% block navigation %}
+      {% include 'navbar.html' %}
+    {% endblock navigation %}
 
     {% if messages %}
     <ul class="messages">

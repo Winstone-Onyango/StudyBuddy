@@ -1,0 +1,376 @@
+
+{% extends 'main.html' %}
+{% load static %}
+
+{% block navigation %}{% endblock navigation %}
+
+{% block content %}
+
+<main class="sb-landing">
+
+  <!-- NAVIGATION -->
+  <nav class="sb-nav container">
+    <a href="{% url 'home' %}" class="sb-brand">
+      <img src="{% static 'images/logo.svg' %}" alt="StudyBuddy">
+      <span>StudyBuddy<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="sb-nav-links">
+      <a href="#about">About</a>
+      <a href="#communities">Languages</a>
+      <a href="#how-it-works">How it works</a>
+    </div>
+
+    <div class="sb-nav-actions">
+      <a href="{% url 'login' %}" class="sb-login">Log in</a>
+      <a href="{% url 'register' %}" class="sb-btn sb-btn-dark sb-nav-btn">
+        Get started <span>↗</span>
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- HERO SECTION -->
+  <section class="sb-hero container">
+
+    <div class="sb-hero-content">
+
+      <div class="sb-eyebrow">
+        <span class="eyebrow-icon">✳</span>
+        CODE. SHARE. GROW.
+      </div>
+
+      <h1>
+        Great minds<br>
+        <span>learn better</span><br>
+        together.
+      </h1>
+
+      <p class="sb-hero-description">
+        Learn programming languages with peers, work through
+        coding challenges together, and build your skills one
+        conversation at a time.
+      </p>
+
+      <div class="sb-hero-actions">
+        <a href="{% url 'register' %}" class="sb-btn sb-btn-dark">
+          Find your study group
+          <span class="sb-btn-arrow">↗</span>
+        </a>
+
+        <a href="#how-it-works" class="sb-text-link">
+          Discover how it works <span>↓</span>
+        </a>
+      </div>
+
+      <div class="sb-hero-caption">
+        <span class="caption-line"></span>
+        <span>Programming is better together.</span>
+      </div>
+
+    </div>
+
+
+    <!-- STUDY GROUP PHOTO: IT CLASS IN ACCRA, GHANA -->
+    <div class="sb-hero-visual">
+
+      <div class="sb-image-frame">
+        <img
+          src="https://images.pexels.com/photos/33920044/pexels-photo-33920044.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"
+          alt="Students learning coding together in an IT class in Accra, Ghana"
+          loading="eager"
+        >
+      </div>
+
+      <div class="sb-image-label">
+        <div class="label-symbol">✳</div>
+        <div>
+          <strong>Learning to code, together.</strong>
+          <span>Programming study group in Accra, Ghana.</span>
+          <a class="sb-photo-credit" href="https://www.pexels.com/photo/focused-students-in-it-workshop-in-accra-33920044/" target="_blank" rel="noopener noreferrer">Photo via Pexels</a>
+        </div>
+      </div>
+
+      <div class="sb-floating-note">
+        <span class="floating-star">✦</span>
+        <span>Build skills. Share what you learn.</span>
+      </div>
+
+      <div class="sb-image-decoration"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- INTRODUCTION -->
+  <section class="sb-intro container" id="about">
+
+    <div class="sb-intro-label">
+      <span>01</span>
+      <span>THE IDEA</span>
+    </div>
+
+    <div class="sb-intro-content">
+      <h2>
+        Programming is better<br>
+        when <em>we learn together.</em>
+      </h2>
+
+      <p>
+        Pick a language, join a study group and learn by doing.
+        Share code, ask questions and help each other turn
+        programming concepts into real projects.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- COMMUNITIES -->
+  <section class="sb-communities" id="communities">
+
+    <div class="container">
+
+      <div class="sb-section-heading">
+
+        <div>
+          <span class="sb-section-kicker">PROGRAMMING LANGUAGE STUDY GROUPS</span>
+          <h2>Find what interests you<span>.</span></h2>
+          <p>
+            Choose a language, meet fellow learners and make
+            progress together through practice and projects.
+          </p>
+        </div>
+
+        <a href="{% url 'register' %}" class="sb-view-all">
+          Explore study groups <span>↗</span>
+        </a>
+
+      </div>
+
+
+      <div class="sb-community-grid">
+
+        <article class="sb-community-card">
+          <div class="sb-card-top">
+            <span class="sb-card-number">01 / PROGRAMMING LANGUAGE</span>
+            <div class="sb-card-icon">⌘</div>
+          </div>
+
+          <h3>Python</h3>
+
+          <p>
+            Start with the fundamentals, solve problems
+            together and build useful scripts and apps.
+          </p>
+
+          <a href="{% url 'register' %}" class="sb-card-link">
+            Explore subject <span>↗</span>
+          </a>
+        </article>
+
+
+        <article class="sb-community-card sb-card-featured">
+          <div class="sb-card-top">
+            <span class="sb-card-number">02 / PROGRAMMING LANGUAGE</span>
+            <div class="sb-card-icon">⌁</div>
+          </div>
+
+          <h3>JavaScript</h3>
+
+          <p>
+            Learn the language of the web through small
+            projects, peer feedback and shared practice.
+          </p>
+
+          <a href="{% url 'register' %}" class="sb-card-link">
+            Explore subject <span>↗</span>
+          </a>
+        </article>
+
+
+        <article class="sb-community-card">
+          <div class="sb-card-top">
+            <span class="sb-card-number">03 / PROGRAMMING LANGUAGE</span>
+            <div class="sb-card-icon">✳</div>
+          </div>
+
+          <h3>Java</h3>
+
+          <p>
+            Explore object-oriented programming and
+            strengthen your skills with group exercises.
+          </p>
+
+          <a href="{% url 'register' %}" class="sb-card-link">
+            Explore subject <span>↗</span>
+          </a>
+        </article>
+
+
+        <article class="sb-community-card">
+          <div class="sb-card-top">
+            <span class="sb-card-number">04 / PROGRAMMING LANGUAGE</span>
+            <div class="sb-card-icon">↗</div>
+          </div>
+
+          <h3>C & C++</h3>
+
+          <p>
+            Practice core concepts, understand how code
+            works and tackle challenges as a group.
+          </p>
+
+          <a href="{% url 'register' %}" class="sb-card-link">
+            Explore subject <span>↗</span>
+          </a>
+        </article>
+
+      </div>
+
+      <div class="sb-community-bottom">
+        <span>One language at a time. One community at a time.</span>
+        <a href="{% url 'register' %}">
+          Find your programming group ↗
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+  <section class="sb-how container" id="how-it-works">
+
+    <div class="sb-how-heading">
+      <span class="sb-section-kicker">SIMPLE BY DESIGN</span>
+      <h2>Find your group.<br><em>Grow as a programmer.</em></h2>
+      <p>
+        Choose a programming language, meet other learners
+        and keep building your skills together.
+      </p>
+    </div>
+
+
+    <div class="sb-steps">
+
+      <article class="sb-step">
+        <span class="sb-step-number">01</span>
+        <div class="sb-step-icon">⌕</div>
+        <h3>Discover</h3>
+        <p>
+          Choose Python, JavaScript, Java, or C/C++ and
+          find a group learning the same language.
+        </p>
+      </article>
+
+      <article class="sb-step">
+        <span class="sb-step-number">02</span>
+        <div class="sb-step-icon">↗</div>
+        <h3>Join</h3>
+        <p>
+          Join a programming study group and
+          connect with learners across Africa.
+        </p>
+      </article>
+
+      <article class="sb-step">
+        <span class="sb-step-number">03</span>
+        <div class="sb-step-icon">✳</div>
+        <h3>Share & Learn</h3>
+        <p>
+          Share code, work through challenges
+          and learn by building together.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- CALL TO ACTION -->
+  <section class="sb-cta container">
+
+    <div class="sb-cta-inner">
+
+      <div class="sb-cta-decoration">✳</div>
+
+      <span class="sb-section-kicker">YOUR NEXT CHAPTER STARTS HERE</span>
+
+      <h2>
+        There's always<br>
+        a language <em>to master.</em>
+      </h2>
+
+      <p>
+        Find your people. Practice programming.
+        Build something you are proud of.
+      </p>
+
+      <a href="{% url 'register' %}" class="sb-btn sb-btn-light">
+        Join a study group <span>↗</span>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="sb-footer">
+
+    <div class="container">
+
+      <div class="sb-footer-main">
+
+        <div class="sb-footer-brand">
+          <a href="{% url 'home' %}" class="sb-brand sb-footer-logo">
+            <img src="{% static 'images/logo.svg' %}" alt="">
+            <span>StudyBuddy<span class="brand-dot">.</span></span>
+          </a>
+
+          <p>
+            Programming skills grow faster when learners
+            practice, share and build together.
+          </p>
+        </div>
+
+
+        <div class="sb-footer-links">
+          <h4>Explore</h4>
+          <a href="#communities">Languages</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="{% url 'register' %}">Join a study group</a>
+        </div>
+
+
+        <div class="sb-footer-links">
+          <h4>Your account</h4>
+          <a href="{% url 'login' %}">Log in</a>
+          <a href="{% url 'register' %}">Create account</a>
+        </div>
+
+
+        <div class="sb-footer-message">
+          <span>✳</span>
+          <p>Stay curious.<br>Good code grows through sharing.</p>
+        </div>
+
+      </div>
+
+
+      <div class="sb-footer-bottom">
+        <span>© {% now "Y" %} StudyBuddy. All rights reserved.</span>
+        <span>Made for Africa's programming learners.</span>
+      </div>
+
+    </div>
+
+  </footer>
+
+</main>
+
+{% endblock content %}

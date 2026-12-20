@@ -65,6 +65,9 @@ def registerPage(request):
     return render(request, 'base/login_register.html', {'form': form})
 
 def home(request):
+    if not request.user.is_authenticated:
+        return render(request, 'base/landing.html')
+
     q = request.GET.get('q') if request.GET.get('q') != None else ''
 
     rooms = Room.objects.filter(

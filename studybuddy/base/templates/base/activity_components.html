@@ -35,6 +35,12 @@
             </div>
           </div>
             {% endfor %}
+          {% if not room_messages %}
+          <div class="activities__empty">
+            <span aria-hidden="true">✳</span>
+            <p>No recent activity yet.</p>
+          </div>
+          {% endif %}
 
         </div>
 

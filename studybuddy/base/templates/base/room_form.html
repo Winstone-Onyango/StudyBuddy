@@ -14,7 +14,7 @@
               </path>
             </svg>
           </a>
-          <h3>Create/Update Study Room</h3>
+          <h3>{% if room %}Edit study room{% else %}Create a study room{% endif %}</h3>
         </div>
       </div>
       <div class="layout__body">
@@ -22,7 +22,7 @@
           {% csrf_token %}
 
           <div class="form__group">
-            <label for="room_topic">Enter a Topic</label>
+            <label for="room_topic">Programming language</label>
             <input required type="text" value="{{ room.topic.name|default:'' }}" name="topic" id="room_topic" list="topic-list" />
             <datalist id="topic-list">
               {% for topic in topics %}
@@ -33,12 +33,12 @@
 
 
           <div class="form__group">
-            <label for="room_name">Room Name</label>
+            <label for="room_name">Study room name</label>
             {{form.name}}
           </div>
 
           <div class="form__group">
-            <label for="room_description">Room Description</label>
+            <label for="room_description">What are you learning together?</label>
             {{form.description}}
           </div>
 
@@ -58,7 +58,7 @@
 
           <div class="form__action">
             <a class="btn btn--dark" href="{{request.META.HTTP_REFERER}}">Cancel</a>
-            <button class="btn btn--main" type="submit">Submit</button>
+            <button class="btn btn--main" type="submit">{% if room %}Save changes{% else %}Create room{% endif %}</button>
           </div>
         </form>
       </div>

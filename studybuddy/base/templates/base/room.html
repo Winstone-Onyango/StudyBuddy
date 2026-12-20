@@ -15,7 +15,7 @@
               </path>
             </svg>
           </a>
-          <h3>Study Room</h3>
+            <h3>Study room</h3>
         </div>
         {% if room.host == request.user %}
         <div class="room__topRight">
@@ -65,11 +65,7 @@
               <span>@{{room.host.username}}</span>
             </a>
           </div>
-          <!-- <div class="room__details">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quasi, tenetur laudantium? Dicta repellendus
-            rerum consectetur, voluptatem repudiandae eum ea porro cupiditate provident nulla, deserunt, ab ipsum
-            corporis laboriosam deleniti molestias?
-          </div> -->
+          {% if room.description %}<p class="room__description">{{ room.description }}</p>{% endif %}
           <span class="room__topics">{{room.topic}}</span>
         </div>
 

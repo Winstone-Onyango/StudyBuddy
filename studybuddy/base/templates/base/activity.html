@@ -56,6 +56,14 @@
           </div>
         </div>
         {% endfor %}
+        {% if not room_messages %}
+        <div class="empty-state">
+          <span class="empty-state__icon" aria-hidden="true">✳</span>
+          <h3>No activity yet</h3>
+          <p>Join a programming room and start sharing what you learn.</p>
+          <a class="btn btn--main" href="{% url 'home' %}">Explore study rooms <span>↗</span></a>
+        </div>
+        {% endif %}
 
       </div>
     </div>

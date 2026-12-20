@@ -37,4 +37,11 @@
               <p class="roomListRoom__topic">{{room.topic.name}}</p>
             </div>
 </div>
+{% empty %}
+<div class="empty-state">
+  <span class="empty-state__icon" aria-hidden="true">⌘</span>
+  <h3>No study rooms found</h3>
+  <p>Start a programming study group or try another search.</p>
+  <a class="btn btn--main" href="{% url 'create-room' %}">Create a study room <span>↗</span></a>
+</div>
 {% endfor %}
