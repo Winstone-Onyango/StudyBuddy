@@ -22,11 +22,19 @@
                 <form class="form" method="POST" action="">
                     {% csrf_token %}
                     <div class="form__group">
-                        <p>Are you sure you want to delete "{{obj}}"?</p>
+                        {% if is_message %}
+                        <p class="delete-confirmation">Delete this message permanently?</p>
+                        <p class="delete-description">This removes your message from the room and recent activity. This cannot be undone.</p>
+                        {% else %}
+                        <p class="delete-confirmation">Are you sure you want to delete “{{ obj }}”?</p>
+                        <p class="delete-description">This action cannot be undone.</p>
+                        {% endif %}
                     </div>
 
-                    <div class="for__group">
-                        <input class="btn btn--main" type="submit" value="Confirm" />
+                    {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}" />{% endif %}
+                    <div class="form__action">
+                        <a class="btn btn--dark" href="{{ next_url|default:'/' }}">Cancel</a>
+                        <button class="btn btn--danger" type="submit">Delete {% if is_message %}message{% else %}item{% endif %}</button>
                     </div>
 
                 </form>

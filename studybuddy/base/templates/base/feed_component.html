@@ -1,6 +1,7 @@
 {% for room in rooms %}
 
 <div class="roomListRoom">
+            <a class="roomListRoom__overlay" href="{% url 'room' room.id %}" aria-label="Open study room: {{ room.name }}"></a>
             <div class="roomListRoom__header">
               <a href="{% url 'user-profile' room.host.id %}" class="roomListRoom__author">
                 <div class="avatar avatar--small">
